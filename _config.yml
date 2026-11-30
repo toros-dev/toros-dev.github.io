@@ -76,7 +76,7 @@ exclude:
 # --- Analytics ---
 # Unset on purpose. Add the organization's own GA4 measurement id here to
 # enable _includes/google-analytics.html in production builds.
-# google_analytics: G-XXXXXXXXXX
+google_analytics: G-4VQMM05DG3
 
 # --- Announcement bar ---
 announcement:
