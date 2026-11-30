@@ -1,0 +1,86 @@
+# --- Site identity ---
+title: toros-dev
+tagline: Open-Source Infrastructure for Financial Data
+description: >-
+  toros-dev is a research-oriented engineering group building open-source
+  Python infrastructure for financial disclosure data: edgar-sec, a typed
+  client for the SEC EDGAR API, and toros, point-in-time financial statements
+  on a concept x period x vintage cube.
+author:
+  name: toros-dev
+  email: nsunder724@gmail.com
+email: nsunder724@gmail.com
+lang: en_US
+timezone: America/New_York
+
+# Organization site: served from the root of toros-dev.github.io.
+# Project docs live at /toros/ and /edgar-sec/ and are published by those
+# repositories, so no page here may claim either of those permalinks.
+url: "https://toros-dev.github.io"
+baseurl: ""
+
+# --- Build ---
+theme: minima
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# --- Navigation (order matters) ---
+header_pages:
+  - about.md
+  - packages.md
+  - team.md
+  - contributing.md
+
+# --- SEO / social preview ---
+logo: /assets/img/toros_dev_mark.png
+twitter:
+  card: summary
+social:
+  name: toros-dev
+  links:
+    - https://github.com/toros-dev
+    - https://pypi.org/project/toros/
+    - https://pypi.org/project/edgar-sec/
+
+# --- Plugins ---
+# jekyll-feed and jekyll-seo-tag are required by minima's head.html.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+# --- Defaults ---
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# --- Exclusions ---
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - README.md
+  - LICENSE
+  - .github
+  - node_modules
+  - "*.gem"
+
+# --- Analytics ---
+# Unset on purpose. Add the organization's own GA4 measurement id here to
+# enable _includes/google-analytics.html in production builds.
+# google_analytics: G-XXXXXXXXXX
+
+# --- Announcement bar ---
+announcement:
+  enabled: true
+  text: "toros is pre-alpha: the first alpha is being built on the SEC companyfacts endpoint."
+  link_text: "Read the roadmap"
+  url: "https://github.com/toros-dev/toros/blob/main/ROADMAP.md"

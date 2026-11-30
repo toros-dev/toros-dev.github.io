@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="wrapper footer-grid">
+
+    <div class="footer-col footer-col--identity">
+      <p class="footer-name">{{ site.title }}</p>
+      <p class="footer-tagline">{{ site.tagline }}</p>
+      <p class="footer-blurb">
+        Typed, tested, citable Python packages for financial disclosure
+        data — acquisition and representation for reproducible research.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Site</h3>
+      <ul class="footer-list">
+        <li><a href="{{ '/about/'        | relative_url }}">About</a></li>
+        <li><a href="{{ '/packages/'     | relative_url }}">Packages</a></li>
+        <li><a href="{{ '/team/'         | relative_url }}">Team</a></li>
+        <li><a href="{{ '/contributing/' | relative_url }}">Contributing</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Packages</h3>
+      <ul class="footer-list">
+        <li><a href="https://github.com/toros-dev/toros">toros</a></li>
+        <li><a href="https://github.com/toros-dev/edgar-sec">edgar-sec</a></li>
+        <li><a href="https://toros-dev.github.io/edgar-sec/">edgar-sec docs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Elsewhere</h3>
+      <ul class="footer-list">
+        <li><a href="https://github.com/toros-dev" rel="me">GitHub</a></li>
+        <li><a href="https://pypi.org/project/toros/">PyPI: toros</a></li>
+        <li><a href="https://pypi.org/project/edgar-sec/">PyPI: edgar-sec</a></li>
+        <li><a href="https://anaconda.org/conda-forge/edgar-sec">conda-forge</a></li>
+        <li><a href="mailto:{{ site.email }}">Email</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="wrapper footer-bottom">
+    <span>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name | default: site.title }}</span>
+    <span class="footer-sep">·</span>
+    <span>Built with <a href="https://jekyllrb.com/">Jekyll</a></span>
+    <span class="footer-sep">·</span>
+    <span><a href="https://github.com/toros-dev/toros-dev.github.io">Source</a></span>
+  </div>
+</footer>

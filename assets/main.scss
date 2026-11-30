@@ -1,0 +1,181 @@
+---
+---
+
+// --- Brand (sampled from the toros-dev mark) ---
+$toros-orange: #e4572e;
+$toros-navy:   #17263f;
+$toros-peach:  #f4a88e;
+
+// Link colour. The mark's orange is 3.7:1 on the page background, below the
+// 4.5:1 WCAG AA floor for body text, so links use a darkened orange (5.4:1).
+// Set before the import: minima declares its variables with !default.
+$brand-color: #b64625;
+
+@import "minima";
+
+$footer-border: #e8e8e8;
+$footer-muted:  #6a6a6a;
+
+// --- Header ---
+.site-header { border-top-color: $toros-orange; }
+
+.site-title,
+.site-title:visited {
+  color: $toros-navy;
+  font-weight: 600;
+}
+
+// --- Tables: keep package names on one line ---
+table code { white-space: nowrap; }
+
+// --- Home ---
+.home-banner {
+  margin: 0.5rem 0 0.25rem;
+  text-align: center;
+
+  img { width: 100%; max-width: 520px; height: auto; }
+}
+
+// --- Team ---
+.team-member {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin: 1.75rem 0;
+
+  @media screen and (max-width: 480px) {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+}
+
+.team-photo {
+  flex: 0 0 140px;
+  width: 140px;
+  height: 140px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.team-body {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  h2 { margin: 0 0 0.2rem; }
+  ul { margin-bottom: 0; }
+}
+
+.team-role {
+  color: $footer-muted;
+  margin: 0 0 0.6rem;
+}
+
+// --- Footer ---
+.site-footer {
+  border-top: 1px solid $footer-border;
+  padding: 2.5rem 0 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+
+  @media screen and (max-width: 800px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  @media screen and (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.footer-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+}
+
+.footer-tagline {
+  color: $footer-muted;
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.footer-blurb {
+  color: $footer-muted;
+  margin: 0;
+  max-width: 32ch;
+}
+
+.footer-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: $footer-muted;
+  margin: 0 0 0.7rem;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li { margin-bottom: 0.35rem; }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: $brand-color;
+      border-bottom-color: currentColor;
+    }
+  }
+}
+
+.footer-bottom {
+  margin-top: 2.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid $footer-border;
+  color: $footer-muted;
+  font-size: 0.8rem;
+
+  a { color: inherit; text-decoration: underline; }
+}
+
+.footer-sep { margin: 0 0.5rem; opacity: 0.5; }
+
+// --- Announcement bar ---
+.announcement {
+  background: $toros-navy;
+  color: #fff;
+  font-size: $small-font-size;
+  line-height: 1.4;
+  padding: 0.5rem 0;
+
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+
+    &:hover { color: $toros-peach; }
+  }
+}
