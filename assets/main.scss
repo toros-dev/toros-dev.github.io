@@ -884,6 +884,156 @@ table code { white-space: nowrap; overflow-wrap: normal; }
   color: var(--ink-dim);
 }
 
+// --- 404: the car and the stop sign ------------------------------------------
+// Every element's own style is where it comes to rest. The keyframes run once
+// on load and end there, so switching animation off leaves the finished scene.
+// Total motion is under five seconds and never loops.
+
+.crash {
+  --car-body:  #263c5e;
+  --car-shade: #17263f;
+  --car-glass: #dbe6f5;
+  --tire:      #101c30;
+  --hub:       #c3cddc;
+  --post:      #7f8da8;
+  --smoke:     #9aa7bf;
+
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .crash {
+    --car-body:  #4a659a;
+    --car-shade: #35507f;
+    --car-glass: #d5e1f5;
+    --tire:      #8a98b3;
+    --hub:       #17263f;
+    --post:      #7d95c2;
+    --smoke:     #a3b0c7;
+  }
+}
+
+.crash-ground { stroke: var(--ink-dim); stroke-width: 1.5; stroke-linecap: round; }
+.crash-shadow { fill: var(--ink); opacity: 0.12; }
+
+.crash-body      { fill: var(--car-body); }
+.crash-glass     { fill: var(--car-glass); }
+.crash-stripe    { stroke: var(--orange); stroke-width: 3; }
+.crash-seam      { stroke: var(--car-shade); stroke-width: 1.5; }
+.crash-bumper    { fill: var(--car-shade); }
+.crash-headlight { fill: var(--peach); }
+.crash-taillight { fill: var(--orange); }
+.crash-tire      { fill: var(--tire); }
+.crash-hub       { fill: var(--hub); }
+.crash-spoke     { stroke: var(--tire); stroke-width: 2; stroke-linecap: round; }
+
+.crash-stub,
+.crash-post { fill: var(--post); }
+
+.crash-face     { fill: var(--orange); }
+.crash-face-rim { fill: none; stroke: #f8f9fb; stroke-width: 2; stroke-linejoin: round; }
+
+.crash-face-text {
+  fill: #f8f9fb;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.crash-burst line { stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }
+.crash-puff { fill: var(--smoke); }
+
+// Resting state, then the one run toward it.
+.crash-car {
+  transform-origin: 222px 214px;            // rear wheel on the road: the nose dips
+  animation: crash-car 2.4s both;
+}
+
+.crash-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crash-wheel 2.4s both;
+}
+
+.crash-stub {
+  transform-origin: 384px 214px;
+  transform: rotate(10deg);
+  animation: crash-stub 2.4s both;
+}
+
+.crash-sign {
+  transform-origin: 384px 182px;            // where the post snaps
+  transform: translate(14px, 32px) rotate(69.7deg);
+  animation: crash-sign 2.4s both;
+}
+
+.crash-burst {
+  transform-origin: 388px 170px;
+  opacity: 0;
+  animation: crash-burst 2.4s both;
+}
+
+.crash-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.crash-puff-a { animation: crash-puff 1.3s ease-out 1.55s 2; }
+.crash-puff-b { animation: crash-puff 1.3s ease-out 2.05s 2; }
+
+@keyframes crash-car {
+  0%   { transform: translateX(-470px) rotate(0deg); animation-timing-function: cubic-bezier(0.35, 0, 0.85, 0.75); }
+  60%  { transform: translateX(9px) rotate(1.4deg);  animation-timing-function: ease-out; }
+  70%  { transform: translateX(-5px) rotate(-0.5deg); }
+  82%  { transform: translateX(2px) rotate(0deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes crash-wheel {
+  0%   { transform: rotate(-1580deg); animation-timing-function: cubic-bezier(0.35, 0, 0.85, 0.75); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes crash-stub {
+  0%, 60% { transform: rotate(0deg); animation-timing-function: ease-out; }
+  68%     { transform: rotate(14deg); }
+  80%     { transform: rotate(9deg); }
+  100%    { transform: rotate(10deg); }
+}
+
+// Pivots on the snapped post until the face meets the road, then the broken
+// end drops and the sign settles on the post and one corner of the face.
+@keyframes crash-sign {
+  0%, 60% { transform: translate(0, 0) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
+  80%     { transform: translate(6px, 0) rotate(88deg); animation-timing-function: ease-in; }
+  88%     { transform: translate(14px, 32px) rotate(69.7deg); animation-timing-function: ease-out; }
+  93%     { transform: translate(14px, 28px) rotate(71.5deg); animation-timing-function: ease-in; }
+  100%    { transform: translate(14px, 32px) rotate(69.7deg); }
+}
+
+@keyframes crash-burst {
+  0%, 58% { opacity: 0; transform: scale(0.4); }
+  62%     { opacity: 1; transform: scale(1); }
+  74%     { opacity: 0; transform: scale(1.35); }
+  100%    { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes crash-puff {
+  0%   { opacity: 0;   transform: translate(0, 0) scale(0.5); }
+  20%  { opacity: 0.7; }
+  100% { opacity: 0;   transform: translate(-14px, -44px) scale(1.7); }
+}
+
 // =============================================================================
 // Dark scheme adjustments
 // =============================================================================
@@ -951,6 +1101,13 @@ table code { white-space: nowrap; overflow-wrap: normal; }
   .cube-figure .cl,
   .cube-figure polygon,
   .cube-ghost { transition: none; }
+
+  .crash-car,
+  .crash-wheel,
+  .crash-stub,
+  .crash-sign,
+  .crash-burst,
+  .crash-puff { animation: none; }
 }
 
 @media print {

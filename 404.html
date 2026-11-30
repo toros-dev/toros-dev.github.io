@@ -1,11 +1,64 @@
 ---
 layout: page
-title: "404"
+title: Page not found
 permalink: /404.html
 sitemap: false
 ---
 
-<p>The page you're looking for doesn't exist, or it moved.</p>
+{%- comment -%}
+  The scene's resting state is the end of the animation: car stopped, sign on
+  the ground. assets/main.scss animates toward it once on load, so with reduced
+  motion, or with no CSS animation at all, the picture is already complete.
+  Ground is y = 214. The post snaps at (384, 182).
+{%- endcomment -%}
+<figure class="crash">
+  <svg viewBox="0 38 640 194" role="img" aria-labelledby="crash-title" xmlns="http://www.w3.org/2000/svg">
+    <title id="crash-title">A car has run into a stop sign. The post has snapped and the sign lies on the ground in front of the car.</title>
+
+    <line class="crash-ground" x1="16" y1="214.75" x2="624" y2="214.75"/>
+
+    <rect class="crash-stub" x="381" y="182" width="6" height="32"/>
+
+    <g class="crash-sign">
+      <rect class="crash-post" x="381" y="84" width="6" height="98"/>
+      <polygon class="crash-face" points="415.4,97 397,115.4 371,115.4 352.6,97 352.6,71 371,52.6 397,52.6 415.4,71"/>
+      <polygon class="crash-face-rim" points="410.8,95.1 395.1,110.8 372.9,110.8 357.2,95.1 357.2,72.9 372.9,57.2 395.1,57.2 410.8,72.9"/>
+      <text class="crash-face-text" x="384" y="90.2" text-anchor="middle">STOP</text>
+    </g>
+
+    <g class="crash-burst" aria-hidden="true">
+      <line x1="394" y1="158" x2="404" y2="146"/>
+      <line x1="398" y1="170" x2="413" y2="166"/>
+      <line x1="396" y1="182" x2="409" y2="188"/>
+    </g>
+
+    <g class="crash-car">
+      <ellipse class="crash-shadow" cx="277" cy="215.5" rx="104" ry="3.5"/>
+      <path class="crash-body" d="M190 196H364a8 8 0 0 0 8-8V172a12 12 0 0 0-12-12H346L318 126a8 8 0 0 0-7-4H240a8 8 0 0 0-7 4L212 160H194a12 12 0 0 0-12 12V188a8 8 0 0 0 8 8Z"/>
+      <polygon class="crash-glass" points="241,131 278,131 278,158 224,158"/>
+      <polygon class="crash-glass" points="286,131 311,131 334,158 286,158"/>
+      <line class="crash-stripe" x1="186" y1="177" x2="368" y2="177"/>
+      <line class="crash-seam" x1="282" y1="162" x2="282" y2="194"/>
+      <rect class="crash-headlight" x="363" y="164" width="9" height="8" rx="2"/>
+      <rect class="crash-taillight" x="182" y="165" width="5" height="9" rx="2"/>
+      <rect class="crash-bumper" x="365" y="183" width="10" height="9" rx="3"/>
+      <g class="crash-wheel">
+        <circle class="crash-tire" cx="222" cy="196" r="18"/>
+        <circle class="crash-hub" cx="222" cy="196" r="8"/>
+        <path class="crash-spoke" d="M222 189v14M215 196h14"/>
+      </g>
+      <g class="crash-wheel">
+        <circle class="crash-tire" cx="332" cy="196" r="18"/>
+        <circle class="crash-hub" cx="332" cy="196" r="8"/>
+        <path class="crash-spoke" d="M332 189v14M325 196h14"/>
+      </g>
+      <circle class="crash-puff crash-puff-a" cx="356" cy="152" r="6"/>
+      <circle class="crash-puff crash-puff-b" cx="348" cy="150" r="8"/>
+    </g>
+  </svg>
+</figure>
+
+<p>Nothing lives at this address. As of a moment ago, neither does the stop sign.</p>
 
 <p>If you were looking for package documentation, it lives with each package:</p>
 
