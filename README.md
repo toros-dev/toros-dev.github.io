@@ -14,7 +14,7 @@
 
 ## Overview
 
-A static Jekyll site built on the [minima](https://github.com/jekyll/minima) theme, deployed to GitHub Pages by a GitHub Actions workflow. It is the public index for the organization's packages, maintainers, and contribution process.
+A static Jekyll site that uses the [minima](https://github.com/jekyll/minima) theme for its base layouts and its own stylesheet, deployed to GitHub Pages by a GitHub Actions workflow. It is the public index for the organization's packages, maintainers, and contribution process.
 
 | Page | Path | Contents |
 |---|---|---|
@@ -46,26 +46,59 @@ bundle update
 bundle exec jekyll serve   # verify before committing Gemfile.lock
 ```
 
+## Design
+
+The identity is built from the toros-dev mark and from what the packages do.
+
+| Element | Choice | Why |
+|---|---|---|
+| Colour | Two navies and one orange, sampled from the mark | Navy is the ink and the dark ground. Orange is the line colour: rules, underlines, focus rings, the selected state. It is 3.5:1 on the paper, so it is never used for body-size text |
+| Display type | Quicksand Bold | The face the logo is drawn in. The header wordmark is typeset, not an image, so it follows the colour scheme |
+| Text type | Atkinson Hyperlegible Next and Mono | Built so that no character is mistaken for another, which is what an accession number or an XBRL tag needs |
+| Hero | The fact cube | An isometric concept × period × vintage cube, drawn to the mark. Four radio inputs show the whole cube, a statement, a series and an as-of view. CSS only, no script |
+| Tables | Statement ruling | One rule under the column heads, hairlines between rows, a double rule to close |
+
+Light and dark schemes follow the reader's system setting. Fonts are self-hosted latin subsets under the SIL Open Font License; the licences are in `assets/fonts/`.
+
+The cube artwork is generated. After changing its geometry, regenerate and commit the three files it writes:
+
+```shell
+python tools/gen_cube.py
+```
+
 ## Structure
 
 ```text
 .
 ├── _config.yml              # Site configuration, nav order, plugins, announcement bar
-├── _layouts/default.html    # minima's default layout plus the announcement bar
+├── _layouts/
+│   ├── default.html         # Page shell: announcement, header, hero on the home page, footer
+│   └── page.html            # Title plus content, for every page but the home page
 ├── _includes/
+│   ├── head.html            # Meta, icons, font preloads, stylesheet
+│   ├── header.html          # Mark, wordmark and navigation
+│   ├── hero.html            # Home hero: title, lede, links, fact cube
+│   ├── fact-cube.html       # The cube's inputs, controls and captions
+│   ├── cube-figure.svg      # Generated: the 27 cubelets
+│   ├── cube-mark.svg        # Generated: the mark
+│   ├── wordmark.html        # The typeset toros-dev wordmark
 │   ├── announcement.html    # Bar above the header, driven by _config.yml
 │   ├── footer.html          # Four-column footer
 │   └── google-analytics.html
 ├── assets/
-│   ├── main.scss            # minima plus brand colours, team and footer styles
-│   └── img/                 # Banner, mark, team photos
-├── index.md                 # Landing page
+│   ├── main.scss            # The whole stylesheet; minima supplies layouts only
+│   ├── fonts/               # Self-hosted fonts and their licences
+│   └── img/                 # Banner, mark, social card, team photos
+├── tools/gen_cube.py        # Generates the cube SVGs and favicon.svg
+├── index.md                 # Landing page; hero text and links are front matter
 ├── about.md
 ├── packages.md
 ├── team.md
 ├── contributing.md
 ├── 404.html
-├── favicon.ico
+├── favicon.ico              # Raster fallback
+├── favicon.svg              # Generated
+├── apple-touch-icon.png
 ├── robots.txt
 └── Gemfile                  # Jekyll and plugin dependencies
 ```
@@ -76,7 +109,8 @@ bundle exec jekyll serve   # verify before committing Gemfile.lock
 |---|---|
 | `header_pages` | Pages in the top navigation, in order |
 | `announcement` | Text, link, and on/off switch for the bar above the header |
-| `google_analytics` | Unset. Set a GA4 measurement id to enable analytics in production builds |
+| `google_analytics` | GA4 measurement id; analytics load in production builds only |
+| `defaults.values.image` | Social preview image used by every page |
 
 ## Plugins
 

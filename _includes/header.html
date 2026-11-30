@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="wrapper">
+
+    <a class="site-title" rel="author" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+      {%- include cube-mark.svg -%}
+      {%- include wordmark.html -%}
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {%- for path in site.header_pages -%}
+        {%- assign nav_page = site.pages | where: "path", path | first -%}
+        {%- if nav_page.title -%}
+          <a class="page-link" href="{{ nav_page.url | relative_url }}"{% if page.url == nav_page.url %} aria-current="page"{% endif %}>{{ nav_page.nav_title | default: nav_page.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+  </div>
+</header>

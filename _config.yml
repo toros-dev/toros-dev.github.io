@@ -36,8 +36,6 @@ header_pages:
 
 # --- SEO / social preview ---
 logo: /assets/img/toros_dev_mark.png
-twitter:
-  card: summary
 social:
   name: toros-dev
   links:
@@ -60,6 +58,7 @@ defaults:
       type: "pages"
     values:
       layout: "page"
+      image: /assets/img/social-card.png
 
 # --- Exclusions ---
 exclude:
@@ -71,11 +70,11 @@ exclude:
   - LICENSE
   - .github
   - node_modules
+  - tools
   - "*.gem"
 
 # --- Analytics ---
-# Unset on purpose. Add the organization's own GA4 measurement id here to
-# enable _includes/google-analytics.html in production builds.
+# GA4 measurement id; _includes/google-analytics.html loads in production builds.
 google_analytics: G-4VQMM05DG3
 
 # --- Announcement bar ---

@@ -1,24 +1,19 @@
 ---
 layout: home
 permalink: /
----
-
-<h1 class="home-banner">
-  <img src="{{ '/assets/img/toros_dev_banner.png' | relative_url }}" alt="toros-dev" width="520" height="130">
-</h1>
-<h3 align="center">Open-Source Infrastructure for Financial Data</h3>
-
-<p align="center">
-  <em>Typed, tested, citable Python packages that turn public financial disclosures into model-ready structures.</em>
-</p>
-
-<p align="center">
-  <a href="https://github.com/toros-dev"><img src="https://img.shields.io/badge/toros--dev-181717?style=flat&logo=github&logoColor=white" alt="toros-dev on GitHub"></a>
-  <a href="https://github.com/toros-dev/toros"><img src="https://img.shields.io/badge/toros-in%20development-orange?style=flat" alt="toros: in development"></a>
-  <a href="https://pypi.org/project/edgar-sec/"><img src="https://img.shields.io/pypi/v/edgar-sec.svg?style=flat&label=edgar-sec" alt="edgar-sec on PyPI"></a>
-  <a href="https://pepy.tech/projects/edgar-sec"><img src="https://static.pepy.tech/badge/edgar-sec" alt="edgar-sec downloads"></a>
-</p>
-
+hero_title: Open-source infrastructure for financial data
+hero_lede: >-
+  Typed, tested, citable Python packages that turn public financial
+  disclosures into model-ready structures.
+hero_links:
+  - label: GitHub
+    url: https://github.com/toros-dev
+  - label: toros
+    url: https://github.com/toros-dev/toros
+  - label: edgar-sec
+    url: https://github.com/toros-dev/edgar-sec
+  - label: edgar-sec docs
+    url: https://toros-dev.github.io/edgar-sec/
 ---
 
 **toros-dev** is a research-oriented engineering group building open-source infrastructure for financial data acquisition, representation, and analysis.
@@ -38,7 +33,7 @@ The stack separates concerns by layer. **Acquisition** handles retrieval, rate l
 
 Downstream, [`cultivars-data`](https://github.com/nikhilxsunder/cultivars-data) installs both alongside [`fedfred`](https://github.com/nikhilxsunder/fedfred) as the data layer of the cultivars econometrics stack.
 
-[**See the packages →**]({{ '/packages/' | relative_url }})
+[**See the packages**]({{ '/packages/' | relative_url }})
 
 ---
 
@@ -49,7 +44,7 @@ Downstream, [`cultivars-data`](https://github.com/nikhilxsunder/cultivars-data) 
 - **Reproducibility as a deliverable.** Coverage gates, OpenSSF Best Practices, conda-forge alongside PyPI, DOI-archived releases.
 - **Design before code.** The public surface and the layer boundaries are argued out before any implementation exists.
 
-[**Read the principles →**]({{ '/about/' | relative_url }})
+[**Read the principles**]({{ '/about/' | relative_url }})
 
 ---
 
@@ -57,11 +52,8 @@ Downstream, [`cultivars-data`](https://github.com/nikhilxsunder/cultivars-data) 
 
 The stack is maintained by Nikhil Sunder, John Bernardin, Charlie Tucker, and Jake Schultz.
 
-[**Meet the team →**]({{ '/team/' | relative_url }}) &nbsp;·&nbsp; [**Contribute →**]({{ '/contributing/' | relative_url }})
+[**Meet the team**]({{ '/team/' | relative_url }}) &nbsp; [**Contribute**]({{ '/contributing/' | relative_url }})
 
 ---
 
-<p align="center">
-  <a href="https://github.com/toros-dev/toros/issues"><img src="https://img.shields.io/badge/Open%20an%20issue-181717?style=for-the-badge&logo=github&logoColor=white" alt="Open an issue on GitHub"></a>
-  <a href="mailto:{{ site.email }}"><img src="https://img.shields.io/badge/Get%20in%20touch-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-</p>
+[Open an issue](https://github.com/toros-dev/toros/issues){: .btn } &nbsp; [Get in touch](mailto:{{ site.email }}){: .btn }

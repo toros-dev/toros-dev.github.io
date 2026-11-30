@@ -1,181 +1,968 @@
 ---
 ---
 
-// --- Brand (sampled from the toros-dev mark) ---
-$toros-orange: #e4572e;
-$toros-navy:   #17263f;
-$toros-peach:  #f4a88e;
+// Site stylesheet. Self-contained: minima supplies the layouts, not the CSS.
 
-// Link colour. The mark's orange is 3.7:1 on the page background, below the
-// 4.5:1 WCAG AA floor for body text, so links use a darkened orange (5.4:1).
-// Set before the import: minima declares its variables with !default.
-$brand-color: #b64625;
+// =============================================================================
+// Palette
+//
+// Every colour is sampled from the toros-dev mark. The cube's two navies are
+// the ink and the dark ground; its orange face is the line colour: rules,
+// underlines, focus rings, the selected state. Orange is 3.5:1 on the paper,
+// enough for lines and for the bold wordmark but not for running text, so
+// text is never set in it at body size.
+// =============================================================================
 
-@import "minima";
+:root {
+  // The mark.
+  --navy:        #17263f;           // wordmark, left face
+  --navy-deep:   #101c30;
+  --slate:       #263c5e;           // top face
+  --grid:        #3e547a;           // the cube's grid lines
+  --orange:      #e4572e;           // right face
+  --orange-deep: #b64625;           // orange darkened to 5.1:1 on paper
+  --peach:       #f4a88e;           // the orange face's grid lines
 
-$footer-border: #e8e8e8;
-$footer-muted:  #6a6a6a;
+  // Navy chrome (announcement, footer). Constant across schemes.
+  --on-navy:     #eef1f6;
+  --on-navy-dim: #aab6cb;
 
-// --- Header ---
-.site-header { border-top-color: $toros-orange; }
+  // Reading surface: light.
+  --paper:       #f8f9fb;
+  --paper-sunk:  #eef1f6;
+  --ink:         #17263f;
+  --ink-dim:     #52607a;
+  --rule:        #d3dae5;
+  --link-hover:  #b64625;
+  --btn-bg:      #17263f;
+  --btn-fg:      #f8f9fb;
+  --btn-hover:   #b64625;
 
-.site-title,
-.site-title:visited {
-  color: $toros-navy;
-  font-weight: 600;
+  // The cube.
+  --cube-top:         #263c5e;
+  --cube-left:        #1b2c49;
+  --cube-line:        #3e547a;
+  --cube-right:       #e4572e;
+  --cube-right-line:  #f4a88e;
+  --ghost-top:        #e6ebf2;
+  --ghost-left:       #dbe2ec;
+  --ghost-line:       #c3cddc;
+  --ghost-right:      #f7e4dc;
+  --ghost-right-line: #eccbbd;
+
+  --syn-comment: #5d6b85;
+  --syn-keyword: #263c5e;
+  --syn-string:  #a53f1f;
+  --syn-number:  #8a4b12;
+  --syn-name:    #0f5a86;
+  --syn-builtin: #3e547a;
+
+  --font-display: "Quicksand", "Avenir Next Rounded", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 42rem;                 // running text
+  --wide:    64rem;                 // header, hero, tables, footer
+  --gutter:  1.5rem;
 }
 
-// --- Tables: keep package names on one line ---
-table code { white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:       #101c30;
+    --paper-sunk:  #17263f;
+    --ink:         #e6ebf3;
+    --ink-dim:     #a3b0c7;
+    --rule:        #2a3d5f;
+    --link-hover:  #f4a88e;
+    --btn-bg:      #e4572e;
+    --btn-fg:      #101c30;
+    --btn-hover:   #f4a88e;
 
-// --- Home ---
-.home-banner {
-  margin: 0.5rem 0 0.25rem;
-  text-align: center;
+    --cube-top:         #4a659a;
+    --cube-left:        #35507f;
+    --cube-line:        #7d95c2;
+    --ghost-top:        #1f3254;
+    --ghost-left:       #1a2a47;
+    --ghost-line:       #2f4470;
+    --ghost-right:      #47312c;
+    --ghost-right-line: #6a4538;
 
-  img { width: 100%; max-width: 520px; height: auto; }
-}
-
-// --- Team ---
-.team-member {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  margin: 1.75rem 0;
-
-  @media screen and (max-width: 480px) {
-    flex-direction: column;
-    gap: 0.9rem;
+    --syn-comment: #8a98b3;
+    --syn-keyword: #a9bfe6;
+    --syn-string:  #f4a88e;
+    --syn-number:  #e8c07a;
+    --syn-name:    #8cc8ee;
+    --syn-builtin: #c5d0e4;
   }
 }
 
-.team-photo {
-  flex: 0 0 140px;
-  width: 140px;
-  height: 140px;
-  border-radius: 6px;
-  object-fit: cover;
-}
+// =============================================================================
+// Fonts (self-hosted, latin subset, SIL OFL 1.1; see assets/fonts/)
+//
+// Quicksand Bold is the face the logo is drawn in. Atkinson Hyperlegible is
+// built so that no character is mistaken for another, which is the property an
+// accession number or an XBRL tag needs.
+// =============================================================================
 
-.team-body {
-  flex: 1 1 auto;
-  min-width: 0;
-
-  h2 { margin: 0 0 0.2rem; }
-  ul { margin-bottom: 0; }
-}
-
-.team-role {
-  color: $footer-muted;
-  margin: 0 0 0.6rem;
-}
-
-// --- Footer ---
-.site-footer {
-  border-top: 1px solid $footer-border;
-  padding: 2.5rem 0 1.25rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 2.5rem;
-
-  @media screen and (max-width: 800px) {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-  @media screen and (max-width: 480px) {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-}
-
-.footer-name {
-  font-weight: 600;
-  font-size: 1.05rem;
-  margin: 0 0 0.2rem;
-}
-
-.footer-tagline {
-  color: $footer-muted;
-  font-size: 0.85rem;
-  margin: 0 0 0.75rem;
-}
-
-.footer-blurb {
-  color: $footer-muted;
-  margin: 0;
-  max-width: 32ch;
-}
-
-.footer-heading {
-  font-size: 0.72rem;
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: $footer-muted;
-  margin: 0 0 0.7rem;
+  font-display: swap;
+  src: url("fonts/quicksand-latin-700-normal.woff2") format("woff2");
 }
 
-.footer-list {
-  list-style: none;
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-next-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2");
+}
+
+// =============================================================================
+// Base
+// =============================================================================
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  font-size: 106.25%;               // 17px
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(244, 168, 142, 0.5); }
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
   padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
-  li { margin-bottom: 0.35rem; }
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--orange);
+  color: var(--navy-deep);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
 
-  a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.15s ease, color 0.15s ease;
+  &:focus { top: 0; }
+}
 
-    &:hover {
-      color: $brand-color;
-      border-bottom-color: currentColor;
-    }
+// =============================================================================
+// The mark and the wordmark
+// =============================================================================
+
+.cube-mark {
+  flex: none;
+  display: block;
+  width: auto;
+
+  polygon {
+    stroke-width: 1;
+    stroke-linejoin: round;
   }
+
+  .f-top   { fill: var(--cube-top);   stroke: var(--cube-line); }
+  .f-left  { fill: var(--cube-left);  stroke: var(--cube-line); }
+  .f-right { fill: var(--cube-right); stroke: var(--cube-right-line); }
 }
 
-.footer-bottom {
-  margin-top: 2.25rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid $footer-border;
-  color: $footer-muted;
-  font-size: 0.8rem;
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
 
-  a { color: inherit; text-decoration: underline; }
+  .wm-a { color: var(--orange); }
+  .wm-b { color: var(--ink); }
 }
 
-.footer-sep { margin: 0 0.5rem; opacity: 0.5; }
+// =============================================================================
+// Announcement
+// =============================================================================
 
-// --- Announcement bar ---
 .announcement {
-  background: $toros-navy;
-  color: #fff;
-  font-size: $small-font-size;
-  line-height: 1.4;
-  padding: 0.5rem 0;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 0.55rem 0;
 
   .wrapper {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: baseline;
-    gap: 0.75rem;
-    text-align: center;
+    gap: 0.25rem 0.9rem;
   }
 
   a {
-    color: #fff;
-    font-weight: 600;
+    color: var(--peach);
+    font-weight: 700;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
     white-space: nowrap;
 
-    &:hover { color: $toros-peach; }
+    &:hover { color: var(--on-navy); }
+  }
+}
+
+// =============================================================================
+// Header
+// =============================================================================
+
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+
+  .cube-mark { height: 2.5rem; }
+  .wordmark  { font-size: 1.7rem; line-height: 1; }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.6rem;
+}
+
+.page-link {
+  padding: 0.3rem 0;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+
+  &:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+  }
+
+  &[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--orange);
+  }
+}
+
+// =============================================================================
+// Home hero
+// =============================================================================
+
+.hero {
+  background: var(--paper-sunk);
+  border-bottom: 1px solid var(--rule);
+  padding: 3.25rem 0 3rem;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24.5rem);
+  align-items: center;
+  gap: 2.5rem 4rem;
+}
+
+.hero-title {
+  margin: 0 0 1.25rem;
+  max-width: 13em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hero-lede {
+  margin: 0 0 1.75rem;
+  max-width: 30rem;
+  color: var(--ink-dim);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+
+    &:hover { color: var(--link-hover); }
+  }
+}
+
+// --- The fact cube -----------------------------------------------------------
+// Four radio inputs select a view. The inputs precede the figure, the controls
+// and the captions, and every rule below hangs off `#cube-…:checked ~`.
+//
+// One cubelet is 40 user units, so one step along the vintage axis, toward the
+// viewer, is translate(34.64px, 20px).
+
+@mixin cube-live {
+  --top: var(--cube-top);
+  --left: var(--cube-left);
+  --line: var(--cube-line);
+  --right: var(--cube-right);
+  --right-line: var(--cube-right-line);
+}
+
+@mixin cube-ghost {
+  --top: var(--ghost-top);
+  --left: var(--ghost-left);
+  --line: var(--ghost-line);
+  --right: var(--ghost-right);
+  --right-line: var(--ghost-right-line);
+}
+
+.cube-demo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cube-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cube-figure {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  margin: 0 auto 1rem;
+  overflow: visible;
+
+  .cl {
+    @include cube-live;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+  }
+
+  polygon {
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+  }
+
+  .f-top   { fill: var(--top);   stroke: var(--line); }
+  .f-left  { fill: var(--left);  stroke: var(--line); }
+  .f-right { fill: var(--right); stroke: var(--right-line); }
+
+  .axis {
+    fill: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+}
+
+.cube-ghost {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  polygon,
+  line {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+  }
+}
+
+// A statement: the latest vintage, lifted off as one slice.
+#cube-statement:checked ~ .cube-figure {
+  .cl { @include cube-ghost; }
+  .v2 {
+    @include cube-live;
+    transform: translate(31.2px, 18px);
+  }
+}
+
+// A series: one concept across every period.
+#cube-series:checked ~ .cube-figure {
+  .cl { @include cube-ghost; }
+  .v2.c1 {
+    @include cube-live;
+    transform: translate(13.9px, 8px);
+  }
+}
+
+// As of a date: the vintages filed later are not there.
+#cube-asof:checked ~ .cube-figure {
+  .v2 {
+    opacity: 0;
+    transform: translate(20.8px, 12px);
+  }
+  .cube-ghost { opacity: 1; }
+}
+
+.cube-controls {
+  display: grid;
+  gap: 2px;
+
+  label {
+    display: block;
+    padding: 0.4rem 0.7rem;
+    border-left: 3px solid var(--rule);
+    color: var(--ink-dim);
+    cursor: pointer;
+    line-height: 1.35;
+
+    &:hover { color: var(--ink); }
+  }
+
+  code {
+    padding: 0;
+    background: none;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+#cube-all:checked       ~ .cube-controls label[for="cube-all"],
+#cube-statement:checked ~ .cube-controls label[for="cube-statement"],
+#cube-series:checked    ~ .cube-controls label[for="cube-series"],
+#cube-asof:checked      ~ .cube-controls label[for="cube-asof"] {
+  border-left-color: var(--orange);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#cube-all:focus-visible       ~ .cube-controls label[for="cube-all"],
+#cube-statement:focus-visible ~ .cube-controls label[for="cube-statement"],
+#cube-series:focus-visible    ~ .cube-controls label[for="cube-series"],
+#cube-asof:focus-visible      ~ .cube-controls label[for="cube-asof"] {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+// Captions share one grid cell, so the hero keeps its height between views.
+.cube-captions {
+  display: grid;
+  margin-top: 0.9rem;
+}
+
+.cube-caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+#cube-all:checked       ~ .cube-captions .cap-all,
+#cube-statement:checked ~ .cube-captions .cap-statement,
+#cube-series:checked    ~ .cube-captions .cap-series,
+#cube-asof:checked      ~ .cube-captions .cap-asof { visibility: visible; }
+
+.cube-note {
+  grid-area: 2 / 1;
+  margin: 0.6rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+// =============================================================================
+// Footer
+// =============================================================================
+
+.site-footer {
+  margin-top: auto;
+  background: var(--navy);
+  color: var(--on-navy);
+  padding: 2.75rem 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  // The navy faces need lifting to show against a navy ground.
+  --cube-top:  #4a659a;
+  --cube-left: #35507f;
+  --cube-line: #7d95c2;
+
+  a {
+    color: var(--on-navy-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      color: var(--on-navy);
+      border-bottom-color: var(--orange);
+    }
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 2rem 2.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+
+  .cube-mark { height: 2.2rem; }
+  .wordmark  { font-size: 1.5rem; line-height: 1; }
+  .wm-b      { color: var(--on-navy); }
+}
+
+.footer-blurb {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--on-navy-dim);
+}
+
+.footer-heading {
+  margin: 0 0 0.6rem;
+  color: var(--peach);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin-bottom: 0.3rem; }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(170, 182, 203, 0.25);
+  color: var(--on-navy-dim);
+  font-size: 0.82rem;
+}
+
+// =============================================================================
+// Reading surface
+// =============================================================================
+
+.page-content {
+  flex: 1 0 auto;
+  padding: 2.75rem 0 4rem;
+}
+
+.post-header { margin-bottom: 2rem; }
+
+.post-title,
+.page-heading {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.page-content {
+  h1, h2, h3, h4, h5, h6 {
+    max-width: var(--measure);
+    margin: 2.25rem 0 0.8rem;
+    line-height: 1.2;
+    scroll-margin-top: 1.5rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.3rem; }
+  h4, h5, h6 { font-size: 1rem; font-weight: 700; }
+
+  // Page titles keep their own margins.
+  .post-title,
+  .page-heading { margin: 0; }
+
+  p, ul, ol, dl, blockquote {
+    max-width: var(--measure);
+    margin: 0 0 1.15rem;
+  }
+
+  ul, ol { padding-left: 1.3rem; }
+  li { margin-bottom: 0.4rem; }
+  li > ul, li > ol { margin: 0.4rem 0 0; }
+  li::marker { color: var(--ink-dim); }
+
+  strong { font-weight: 700; }
+
+  // Links are ink with an orange line under them, the way the cube's cells
+  // are navy with a line between them.
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+
+    &:hover { color: var(--link-hover); }
+  }
+
+  // Image links (badges) carry no underline.
+  a:has(> img) { text-decoration: none; }
+
+  hr {
+    height: 1px;
+    margin: 2.5rem 0;
+    border: 0;
+    background: var(--rule);
+  }
+
+  blockquote {
+    padding: 0.1rem 0 0.1rem 1.15rem;
+    border-left: 3px solid var(--orange);
+    font-size: 1.12rem;
+    line-height: 1.5;
+
+    > :last-child { margin-bottom: 0; }
+  }
+
+  img,
+  iframe,
+  object { max-width: 100%; }
+
+  img { height: auto; vertical-align: middle; }
+
+  // The package sections centre banners and badge rows in markup written for
+  // GitHub READMEs; here they sit on the text column's left edge.
+  [align="center"] {
+    max-width: var(--measure);
+    margin: 0 0 1.15rem;
+    text-align: left;
+  }
+
+  div[align="center"] img { max-width: min(100%, 24rem); }
+}
+
+// On the home page the h3s are the section headings.
+.home h3 { font-size: 1.7rem; }
+
+// --- Code --------------------------------------------------------------------
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.32em;
+  border-radius: 3px;
+  background: var(--paper-sunk);
+  overflow-wrap: anywhere;
+}
+
+a > code { color: inherit; }
+
+pre {
+  max-width: 50rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--grid);
+  border-radius: 4px;
+  background: var(--paper-sunk);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  tab-size: 4;
+
+  code { font-size: inherit; }
+}
+
+figure.highlight { margin: 0; }
+
+// Rouge token classes.
+.highlight {
+  .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs { color: var(--syn-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv, .ow { color: var(--syn-keyword); font-weight: 700; }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: var(--syn-string); }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--syn-number); }
+  .nc, .nd, .ne, .nf, .fm, .nn, .nl { color: var(--syn-name); }
+  .na, .nb, .bp, .nt, .no, .vc, .vg, .vi { color: var(--syn-builtin); }
+  .gd { color: var(--syn-string); }
+  .gi { color: var(--syn-name); }
+  .ge { font-style: italic; }
+  .gs { font-weight: 700; }
+}
+
+// --- Tables ------------------------------------------------------------------
+// Ruled the way a financial statement is: a single rule under the column
+// heads, hairlines between rows, and the accountant's double rule to close.
+
+table {
+  min-width: min(100%, var(--measure));
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 1.5rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+
+  &:last-child { padding-right: 0; }
+}
+
+th {
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink-dim);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td { border-bottom: 1px solid var(--rule); }
+
+tbody tr:last-child td { border-bottom: 3px double var(--ink); }
+
+// Package names stay on one line.
+table code { white-space: nowrap; overflow-wrap: normal; }
+
+// --- Button ------------------------------------------------------------------
+
+.page-content a.btn {
+  display: inline-block;
+  padding: 0.55rem 1.15rem;
+  border-radius: 4px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--btn-hover);
+    color: var(--btn-fg);
+  }
+}
+
+// --- Team --------------------------------------------------------------------
+
+.team-member {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.75rem;
+  max-width: 50rem;
+  margin: 2rem 0;
+}
+
+.team-photo {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.page-content .team-body {
+  min-width: 0;
+
+  h2 { margin: 0 0 0.25rem; }
+  ul { margin-bottom: 0; }
+}
+
+.page-content .team-role {
+  margin: 0 0 0.7rem;
+  color: var(--ink-dim);
+}
+
+// =============================================================================
+// Dark scheme adjustments
+// =============================================================================
+
+@media (prefers-color-scheme: dark) {
+  // Package banners are drawn for a light page.
+  .page-content div[align="center"] img {
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    background: #f8f9fb;
+  }
+
+  // Navy on navy: separate the footer and the announcement from the page.
+  .site-footer { border-top: 1px solid var(--rule); }
+  .announcement { background: var(--navy-deep); border-bottom: 1px solid var(--rule); }
+}
+
+// =============================================================================
+// Small screens
+// =============================================================================
+
+@media (max-width: 56rem) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .cube-demo  { max-width: 26rem; }
+  .cube-figure { margin-left: 0; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 40rem) {
+  :root { --gutter: 1.15rem; }
+
+  .hero { padding: 2.25rem 0 2.5rem; }
+
+  .site-title .cube-mark { height: 2.1rem; }
+  .site-title .wordmark  { font-size: 1.45rem; }
+
+  .site-nav { gap: 0 1.1rem; }
+
+  .page-link {
+    padding: 0.2rem 0;
+    font-size: 0.92rem;
+  }
+
+  .team-member {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+// =============================================================================
+// Motion and print
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-figure .cl,
+  .cube-figure polygon,
+  .cube-ghost { transition: none; }
+}
+
+@media print {
+  .announcement,
+  .site-nav,
+  .skip-link,
+  .cube-controls,
+  .cube-note { display: none; }
+
+  .hero,
+  .site-footer {
+    background: none;
+    color: #000;
   }
 }

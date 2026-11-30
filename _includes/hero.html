@@ -1,0 +1,23 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrapper hero-inner">
+
+    <div class="hero-text">
+      <h1 class="hero-title" id="hero-title">{{ page.hero_title | default: site.tagline | escape }}</h1>
+
+      {%- if page.hero_lede -%}
+        <p class="hero-lede">{{ page.hero_lede | escape }}</p>
+      {%- endif -%}
+
+      {%- if page.hero_links -%}
+        <ul class="hero-links">
+          {%- for item in page.hero_links -%}
+            <li><a href="{{ item.url }}">{{ item.label | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- include fact-cube.html -%}
+
+  </div>
+</section>

@@ -1,0 +1,31 @@
+{%- comment -%}
+  The fact cube, driven by four radio inputs and CSS alone (no script).
+  Each input must stay a preceding sibling of the figure, the controls and the
+  captions: assets/main.scss selects on `#cube-…:checked ~ …`.
+  The calls are toros's target API, as written in the repository README.
+{%- endcomment -%}
+<fieldset class="cube-demo">
+  <legend class="visually-hidden">Choose a view of the fact cube</legend>
+
+  <input class="cube-input" type="radio" name="cube-view" id="cube-all" checked>
+  <input class="cube-input" type="radio" name="cube-view" id="cube-statement">
+  <input class="cube-input" type="radio" name="cube-view" id="cube-series">
+  <input class="cube-input" type="radio" name="cube-view" id="cube-asof">
+
+  {% include cube-figure.svg %}
+
+  <div class="cube-controls">
+    <label for="cube-all"><code>FactCube.from_company_facts(facts)</code></label>
+    <label for="cube-statement"><code>IncomeStatement(cube, frequency="annual")</code></label>
+    <label for="cube-series"><code>cube.series("Revenue", frequency="quarterly")</code></label>
+    <label for="cube-asof"><code>cube.as_of("2018-11-05")</code></label>
+  </div>
+
+  <div class="cube-captions">
+    <p class="cube-caption cap-all">Every fact a company reported to the SEC, on one cube indexed by concept, period and vintage.</p>
+    <p class="cube-caption cap-statement">A financial statement is a slice of the cube.</p>
+    <p class="cube-caption cap-series">A line item is a time series through it.</p>
+    <p class="cube-caption cap-asof">Only the filings on file that day. Later restatements do not exist in it.</p>
+    <p class="cube-note">toros is pre-alpha. These calls are the API the first alpha is being built to.</p>
+  </div>
+</fieldset>
